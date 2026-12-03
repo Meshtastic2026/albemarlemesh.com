@@ -1,47 +1,78 @@
-# Astro Starter Kit: Minimal
+# albemarlemesh.com
+
+Source for [albemarlemesh.com](https://albemarlemesh.com), the website for Albemarle Mesh: a community project building a Meshtastic backbone in Albemarle County for emergency communication.
+
+Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
+
+## Local Development
+
+Requires [Node.js](https://nodejs.org) 18.17.1 or later.
 
 ```sh
-npm create astro@latest -- --template minimal
+git clone https://github.com/albemarlemesh/albemarlemesh.com.git
+cd albemarlemesh.com
+npm install
+npm run dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/minimal)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/minimal/devcontainer.json)
+The dev server runs at `http://localhost:4321` and reloads as you edit.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Command           | Action                                  |
+| :---------------- | :-------------------------------------- |
+| `npm install`     | Install dependencies                    |
+| `npm run dev`     | Start the local dev server              |
+| `npm run build`   | Build the production site to `./dist/`  |
+| `npm run preview` | Preview the production build locally    |
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
 /
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+├── public/            # Static assets (images, favicon), served as-is
+└── src/
+    ├── components/    # Reusable Astro components
+    ├── layouts/       # Page layouts
+    ├── pages/         # Each .astro or .md file becomes a route
+    └── styles/        # Global CSS
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Submitting a Pull Request
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Contributions are welcome, from typo fixes to new pages.
 
-Any static assets, like images, can be placed in the `public/` directory.
+1. **Fork** this repository on GitHub, then clone your fork:
+   ```sh
+   git clone https://github.com/<your-username>/albemarlemesh.com.git
+   cd albemarlemesh.com
+   ```
+2. **Create a branch** with a short, descriptive name:
+   ```sh
+   git checkout -b fix-contact-link
+   ```
+3. **Make your changes.** Run `npm run dev` to preview them in your browser.
+4. **Check the build** before you commit:
+   ```sh
+   npm run build
+   ```
+5. **Commit** with a clear message describing what changed:
+   ```sh
+   git commit -am "Fix broken contact link on homepage"
+   ```
+6. **Push** the branch to your fork:
+   ```sh
+   git push origin fix-contact-link
+   ```
+7. **Open a pull request** against `main` on [albemarlemesh/albemarlemesh.com](https://github.com/albemarlemesh/albemarlemesh.com/pulls). In the description, explain what you changed and why.
+8. **Add screenshots for visual changes.** If your pull request changes how any page looks, it must include before and after screenshots. Pull requests with visual changes but no screenshots won't be reviewed until screenshots are added.
 
-## 🧞 Commands
+A maintainer will review your pull request and may ask for changes before merging.
 
-All commands are run from the root of the project, from a terminal:
+### Tips
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- Keep each pull request focused on one change.
+- For larger changes, such as a new page or a redesign, open an issue or ask on [Discord](https://discord.gg/7etcWxwatE) first.
+- Small text edits can be made directly on GitHub: open the file, click the pencil icon, and GitHub will create the fork and pull request for you.
 
-## 👀 Want to learn more?
+## Get in Touch
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Join the [Discord server](https://discord.gg/7etcWxwatE) or email [contact@albemarlemesh.com](mailto:contact@albemarlemesh.com).
