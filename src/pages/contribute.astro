@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Prose from "../components/Prose.astro";
+
+const repo = "https://github.com/albemarlemesh/albemarlemesh.com";
+---
+
+<Base title="Contribute | Albemarle Mesh">
+    <Prose>
+        <p><a href="/">&larr; Back to home</a></p>
+
+        <h1 class="text-5xl font-bold">Contribute to This Website</h1>
+        <p>This website is open source, and contributions are welcome, from typo fixes to new pages. The source code lives on GitHub at <a href={repo}>albemarlemesh/albemarlemesh.com</a>. You'll need a free <a href="https://github.com/signup">GitHub account</a> to contribute.</p>
+
+        <h2 class="text-4xl font-bold">Small Text Edits</h2>
+        <p>You can fix typos or update text without installing anything:</p>
+        <ol>
+            <li>Go to the <a href={repo}>repository on GitHub</a>.</li>
+            <li>Open the file you want to change. Each page lives in the <a href={`${repo}/tree/main/src/pages`}><code>src/pages</code></a> folder.</li>
+            <li>Click the pencil icon to edit the file. GitHub will create a copy (a "fork") of the repository for you.</li>
+            <li>Make your changes, then click <strong>Commit changes</strong> and describe what you changed.</li>
+            <li>Click <strong>Create pull request</strong> to submit your changes for review.</li>
+        </ol>
+
+        <h2 class="text-4xl font-bold">Larger Changes</h2>
+        <p>For anything beyond a quick edit, work on your own computer:</p>
+        <ol>
+            <li><strong>Fork</strong> the <a href={repo}>repository</a> on GitHub, then clone your fork.</li>
+            <li><strong>Create a branch</strong> with a short, descriptive name.</li>
+            <li><strong>Make your changes</strong> and preview them with <code>npm run dev</code>.</li>
+            <li><strong>Check the build</strong> with <code>npm run build</code>.</li>
+            <li><strong>Commit and push</strong> the branch to your fork.</li>
+            <li><strong>Open a pull request</strong> against <code>main</code> on the <a href={`${repo}/pulls`}>main repository</a>, explaining what you changed and why.</li>
+        </ol>
+        <p>Full setup instructions are in the <a href={`${repo}#readme`}>README</a>.</p>
+
+        <h2 class="text-4xl font-bold">Guidelines</h2>
+        <ul>
+            <li>Keep each pull request focused on one change.</li>
+            <li>If your change affects how a page looks, include before and after screenshots in your pull request.</li>
+            <li>For larger changes, such as a new page or a redesign, <a href={`${repo}/issues`}>open an issue</a> or ask on <a href="https://discord.gg/7etcWxwatE">Discord</a> first.</li>
+        </ul>
+        <p>A maintainer will review your pull request and may ask for changes before merging.</p>
+    </Prose>
+</Base>
