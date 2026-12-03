@@ -6,13 +6,15 @@ const repo = "https://github.com/albemarlemesh/albemarlemesh.com";
 ---
 
 <Base title="Contribute | Albemarle Mesh">
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 2xl:px-16 pt-16 pb-24 lg:pt-24 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,65ch)] gap-x-16 gap-y-10">
+    <div class="lg:sticky lg:top-28 self-start">
+        <p class="label text-moss mb-3">Open source</p>
+        <h1 class="display text-5xl sm:text-6xl 2xl:text-7xl leading-[1.05]">Contribute to <span class="text-signal">this website</span></h1>
+    </div>
     <Prose>
-        <p><a href="/">&larr; Back to home</a></p>
-
-        <h1 class="text-5xl font-bold">Contribute to This Website</h1>
         <p>This website is open source, and contributions are welcome, from typo fixes to new pages. The source code lives on GitHub at <a href={repo}>albemarlemesh/albemarlemesh.com</a>. You'll need a free <a href="https://github.com/signup">GitHub account</a> to contribute.</p>
 
-        <h2 class="text-4xl font-bold">Small Text Edits</h2>
+        <h2>Small Text Edits</h2>
         <p>You can fix typos or update text without installing anything:</p>
         <ol>
             <li>Go to the <a href={repo}>repository on GitHub</a>.</li>
@@ -22,7 +24,7 @@ const repo = "https://github.com/albemarlemesh/albemarlemesh.com";
             <li>Click <strong>Create pull request</strong> to submit your changes for review.</li>
         </ol>
 
-        <h2 class="text-4xl font-bold">Larger Changes</h2>
+        <h2>Larger Changes</h2>
         <p>For anything beyond a quick edit, work on your own computer:</p>
         <ol>
             <li><strong>Fork</strong> the <a href={repo}>repository</a> on GitHub, then clone your fork.</li>
@@ -34,7 +36,7 @@ const repo = "https://github.com/albemarlemesh/albemarlemesh.com";
         </ol>
         <p>Full setup instructions are in the <a href={`${repo}#readme`}>README</a>.</p>
 
-        <h2 class="text-4xl font-bold">Guidelines</h2>
+        <h2>Guidelines</h2>
         <ul>
             <li>Keep each pull request focused on one change.</li>
             <li>If your change affects how a page looks, include before and after screenshots in your pull request.</li>
@@ -42,4 +44,5 @@ const repo = "https://github.com/albemarlemesh/albemarlemesh.com";
         </ul>
         <p>A maintainer will review your pull request and may ask for changes before merging.</p>
     </Prose>
+    </section>
 </Base>

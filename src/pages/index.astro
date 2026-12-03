@@ -1,15 +1,84 @@
 ---
 import Base from "../layouts/Base.astro";
-import Prose from "../components/Prose.astro";
+import MeshMap from "../components/MeshMap.astro";
+
+const steps = [
+    {
+        n: "01",
+        title: "Small radios",
+        body: "Meshtastic devices are inexpensive, low-power LoRa radios that pair with a phone and send short text messages over long distances.",
+    },
+    {
+        n: "02",
+        title: "Every node relays",
+        body: "Each radio rebroadcasts messages it hears, so a message hops from node to node until it reaches its destination.",
+    },
+    {
+        n: "03",
+        title: "No towers required",
+        body: "The mesh doesn't depend on cell service, internet, or the power grid, so it keeps working when those go down.",
+    },
+];
 ---
 
-<Base>
-    <Prose>
-        <h1 class="text-5xl font-bold">Albemarle Mesh</h1>
-        <p>Albemarle Mesh is a community project designed to set up a strong Meshtastic backbone in Albemarle County to facilitate emergency communication during events where other methods of communication have failed. This project is currently under very active development.</p>
+<Base title="Albemarle Mesh">
+    <section class="relative overflow-hidden border-b border-line min-h-[calc(100svh-4rem)] flex">
+        <MeshMap class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[max(100%,1100px)] max-w-none h-auto" />
+        <div class="relative mx-auto w-full max-w-[1600px] px-6 lg:px-12 2xl:px-16 pt-12 sm:pt-16 lg:pt-24 pb-[max(340px,32vw)]">
+            <div class="rise max-w-4xl 2xl:max-w-5xl">
+                <p class="label text-moss mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-signal animate-pulse"></span>
+                    Under active development
+                </p>
+                <h1 class="display text-4xl sm:text-5xl lg:text-6xl 2xl:text-7xl leading-[1.05]">
+                    When the network goes down, <span class="text-signal">the mesh</span> stays up.
+                </h1>
+                <p class="mt-6 text-lg 2xl:text-xl leading-normal max-w-xl text-ink/85">
+                    Albemarle Mesh is a community project designed to set up a strong Meshtastic backbone in Albemarle County to facilitate emergency communication during events where other methods of communication have failed.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="https://discord.gg/7etcWxwatE" class="px-6 py-3 rounded bg-ink text-paper font-medium hover:bg-signal transition-colors">Join the Discord</a>
+                    <a href="#how-it-works" class="px-6 py-3 rounded border border-ink/30 bg-paper/70 font-medium hover:border-ink transition-colors">How it works</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <h2 class="text-4xl font-bold">Get Involved</h2>
-        <p>If you would like to participate, you can get in touch by joining the <a href="https://discord.gg/7etcWxwatE">Discord server</a> or emailing <a href="mailto:contact@albemarlemesh.com">contact@albemarlemesh.com</a>.</p>
-        <p>Want to help improve this website? See <a href="/contribute">how to contribute on GitHub</a>.</p>
-    </Prose>
+    <section id="how-it-works" class="border-b border-line bg-paper scroll-mt-16">
+        <div class="mx-auto max-w-[1600px] px-6 lg:px-12 2xl:px-16 py-20">
+            <h2 class="label text-moss mb-8">How it works</h2>
+            <div class="grid md:grid-cols-3 gap-px bg-line border border-line">
+                {steps.map((s) => (
+                    <div class="bg-paper p-8">
+                        <span class="text-sm font-semibold text-signal tabular-nums">{s.n}</span>
+                        <h3 class="display text-2xl leading-tight mt-2">{s.title}</h3>
+                        <p class="mt-3 text-ink/80 leading-relaxed">{s.body}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 2xl:px-16 py-24">
+        <div class="grid lg:grid-cols-[1fr_1.4fr] gap-12">
+            <div>
+                <h2 class="display text-5xl leading-[1.05]">Get involved</h2>
+                <p class="mt-4 text-ink/80 leading-relaxed max-w-sm">Whether you want to host a node, help plan coverage, or just learn about the project, we'd love to hear from you.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+                <a href="https://discord.gg/7etcWxwatE" class="group rounded-lg border border-line bg-paper p-6 hover:border-ink transition-colors">
+                    <span class="label text-[11px] text-ink/70">Chat</span>
+                    <p class="display text-2xl leading-tight mt-2">Discord</p>
+                    <p class="text-sm text-ink/75 mt-1">Join the community server</p>
+                    <span class="block mt-6 text-signal transition-transform group-hover:translate-x-1">&rarr;</span>
+                </a>
+                <a href="/contribute" class="group rounded-lg border border-line bg-paper p-6 hover:border-ink transition-colors">
+                    <span class="label text-[11px] text-ink/70">Build</span>
+                    <p class="display text-2xl leading-tight mt-2">Website</p>
+                    <p class="text-sm text-ink/75 mt-1">Contribute on GitHub</p>
+                    <span class="block mt-6 text-signal transition-transform group-hover:translate-x-1">&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
 </Base>

@@ -1,20 +1,64 @@
 ---
 import "../styles/main.css";
+import Logo from "../components/Logo.astro";
 
-const { title } = Astro.props;
+const { title = "Albemarle Mesh", description = "A community Meshtastic network for emergency communication in Albemarle County, Virginia." } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [
+    { href: "/", label: "Home" },
+    { href: "/contribute", label: "Contribute" },
+];
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#ffffff" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
 		<title>{title}</title>
 	</head>
-	<body>
-		<div class="container mx-auto p-12 lg:p-16">
-            <slot />
-        </div>
+	<body class="grid-bg min-h-screen flex flex-col">
+		<header class="border-b border-line bg-paper/80 backdrop-blur sticky top-0 z-10">
+			<div class="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-12 2xl:px-16 h-16 flex items-center justify-between">
+				<a href="/" class="flex items-center gap-2.5 text-base sm:text-lg font-semibold tracking-[-0.01em] whitespace-nowrap">
+					<Logo class="w-7 h-7" />
+					Albemarle Mesh
+				</a>
+				<nav class="flex items-center gap-0.5 sm:gap-1 label">
+					{nav.map((item) => (
+						<a
+							href={item.href}
+							class:list={[
+								"px-2 sm:px-3 py-2 rounded hover:bg-ink/5",
+								item.href === "/" && "hidden sm:block",
+								path === item.href && "text-signal",
+							]}
+						>{item.label}</a>
+					))}
+					<a href="https://discord.gg/7etcWxwatE" class="ml-1 sm:ml-2 px-2.5 sm:px-3 py-2 rounded bg-ink text-paper hover:bg-signal transition-colors">Discord</a>
+				</nav>
+			</div>
+		</header>
+
+		<main class="flex-1">
+			<slot />
+		</main>
+
+		<footer class="border-t border-line">
+			<div class="mx-auto max-w-[1600px] px-6 lg:px-12 2xl:px-16 py-8 flex flex-col sm:flex-row gap-3 justify-between label font-medium text-ink/70 tabular-nums">
+				<span>Albemarle County, Virginia &middot; 38.03&deg;N 78.48&deg;W</span>
+				<span>
+					<a href="https://discord.gg/7etcWxwatE" class="hover:text-signal">Discord</a>
+					&middot;
+					<a href="https://github.com/albemarlemesh/albemarlemesh.com" class="hover:text-signal">GitHub</a>
+				</span>
+			</div>
+		</footer>
 	</body>
 </html>
