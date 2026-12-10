@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Prose from "../components/Prose.astro";
+import AdvancedRadioSetup from "../components/AdvancedRadioSetup.astro";
 
 const summaryClass = "cursor-pointer rounded-lg px-4 py-3 font-semibold text-ink marker:text-moss hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-moss";
 const screenshotClass = "mt-3 block h-auto w-full rounded-lg border border-line";
@@ -19,7 +20,7 @@ const captionClass = "mt-2 text-sm leading-relaxed text-ink/70";
                 <button id="tab-expert" type="button" role="tab" aria-selected="false" aria-controls="panel-expert" tabindex="-1" class="rounded-md px-3 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-moss sm:px-4">Expert</button>
             </div>
 
-            <section id="panel-beginner" role="tabpanel" aria-labelledby="tab-beginner" tabindex="0">
+            <section id="panel-beginner" role="tabpanel" aria-labelledby="tab-beginner" tabindex="0" class="scroll-mt-40">
                 <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,65ch)]">
         <header class="self-start lg:sticky lg:top-28">
             <h1 class="display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl 2xl:text-7xl">Radio <span class="text-signal">quick start</span></h1>
@@ -253,28 +254,40 @@ const captionClass = "mt-2 text-sm leading-relaxed text-ink/70";
                 </div>
             </section>
 
-            <section id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" tabindex="0" hidden>
-                <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,65ch)]">
-                    <header class="self-start">
-                        <h1 class="display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">Advanced setup</h1>
-                        <p class="mt-4 max-w-sm text-lg leading-relaxed">For people ready to choose a node role and tune how their radio works with the local mesh.</p>
-                    </header>
-                    <Prose>
-                        <h2>Coming soon</h2>
-                        <p>This section will explain the different Client roles and when to use them, along with deeper setup for repeaters, Client Base nodes, and firmware updates.</p>
-                    </Prose>
-                </div>
+            <section id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" tabindex="0" class="scroll-mt-40" hidden>
+                <AdvancedRadioSetup />
             </section>
 
-            <section id="panel-expert" role="tabpanel" aria-labelledby="tab-expert" tabindex="0" hidden>
+            <section id="panel-expert" role="tabpanel" aria-labelledby="tab-expert" tabindex="0" class="scroll-mt-40" hidden>
                 <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,65ch)]">
                     <header class="self-start">
-                        <h1 class="display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">Expert setup</h1>
+                        <h1 class="display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">Expert <span class="text-signal">setup</span></h1>
                         <p class="mt-4 max-w-sm text-lg leading-relaxed">For experienced mesh operators managing radios and network services.</p>
+                        <nav aria-label="Expert setup topics" class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-moss lg:flex-col lg:items-start">
+                            <a href="#remote-admin-keys" class="underline underline-offset-4 hover:text-ink">Manage a remote radio and its keys</a>
+                            <a href="#expert-relay-planning" class="underline underline-offset-4 hover:text-ink">Commission a shared relay site</a>
+                            <a href="#expert-planned-topics" class="underline underline-offset-4 hover:text-ink">Planned Expert topics</a>
+                        </nav>
                     </header>
                     <Prose>
-                        <h2>Coming soon</h2>
-                        <p>This section will cover remote management, admin channels, managing groups of radios, and advanced network operations.</p>
+                        <h2 id="remote-admin-keys" class="scroll-mt-24">Manage a remote radio and its keys</h2>
+                        <p>Before installing a site radio, put it on the bench beside the radio you’ll use to manage it. An <strong>admin key</strong> gives a specific radio permission to change the site’s settings. A <strong>channel key</strong> lets a group exchange messages on a channel. Each radio also has its own private identity key, which belongs in that radio’s protected backup.</p>
+                        <ol>
+                            <li><strong>Grant access locally.</strong> On firmware 2.5 or later, copy the managing radio’s <strong>public key</strong> from Security. Connect locally to the site radio and save that public key in one of its three <strong>Admin Key</strong> slots.</li>
+                            <li><strong>Prove remote control.</strong> Reconnect your phone to the managing radio. On iPhone, enable Administration in App Settings and choose the site under <strong>Settings → Configure Node</strong>. On Android, open the site’s node details and tap <strong>Remote Administration</strong>. Read its Device Role. Change its long name, read it back, then restore the name while both radios are within reach. <a href="https://meshtastic.org/docs/configuration/remote-admin/">Remote administration by client</a>.</li>
+                            <li><strong>Set a group key remotely.</strong> With the site radio selected, open its Channels settings in a client that supports remote channel edits. Select the intended private secondary channel, generate a fresh pre-shared key, and save. Give the replacement key to continuing members in person or over a separate private connection. Update their radios and verify a reply on that channel. When you finish, select your own radio again. <a href="https://meshtastic.org/docs/software/apple/user/messages/#channel-configuration">Channel management on iPhone</a>.</li>
+                            <li><strong>Hand off admin access.</strong> From an authorized radio, open the site’s Security settings and add the incoming operator’s public key in a free Admin Key slot. Have them read the site’s settings from their own radio. Then remove the retired key from each site that trusted it and verify the replacement still works.</li>
+                        </ol>
+                        <p><strong>If a managing radio is lost,</strong> use a second authorized radio to revoke its key. If all trusted controllers are unavailable, arrange physical access and bring the site’s protected backup. Managed Mode restricts local configuration writes, so test a second authorized radio before enabling it. <a href="https://meshtastic.org/docs/configuration/radio/security/">Security settings and key backups</a>.</p>
+                        <p>The shared <code>admin</code> channel in older guides is a legacy method for sites running firmware 2.4.x or earlier. <a href="https://meshtastic.org/docs/configuration/remote-admin/#prerequisites">Remote administration by firmware version</a>.</p>
+                        <h2 id="expert-relay-planning" class="scroll-mt-24">Commission a shared relay site</h2>
+                        <p>Start with the site in <code>CLIENT</code> or <code>CLIENT_BASE</code> and test its placement and current coverage. Promote it to <code>ROUTER</code> or <code>ROUTER_LATE</code> only if tests show a clear community coverage need and nearby operators agree on the plan. Assess current routes, choose the role and antenna location together, then compare message delivery and routes before and after the role change. Plan reliable power and a way to reach the node if it needs attention. <a href="https://meshtastic.org/docs/configuration/radio/device/">Compare the Router and Router Late roles</a> · <a href="https://meshtastic.org/docs/configuration/tips/#avoid-router">Read Meshtastic’s Router guidance</a>.</p>
+                        <h2 id="expert-planned-topics" class="scroll-mt-24">Planned Expert topics</h2>
+                        <ul>
+                            <li>Manage a fleet with per-radio identities, configuration templates, and staged updates.</li>
+                            <li>Trace a packet through the community MQTT gateway and broker to MeshView or Malla.</li>
+                            <li>Run a power or internet outage exercise and hand the site over to another volunteer.</li>
+                        </ul>
                     </Prose>
                 </div>
             </section>
@@ -284,15 +297,17 @@ const captionClass = "mt-2 text-sm leading-relaxed text-ink/70";
 
 <script>
     document.querySelectorAll("[data-setup-tabs]").forEach((tabSet) => {
-        const tabs = Array.from(tabSet.querySelectorAll('[role="tab"]'));
-        const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+        const tabs = Array.from(tabSet.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+        const panels = tabs
+            .map((tab) => document.getElementById(tab.getAttribute("aria-controls") ?? ""))
+            .filter((panel): panel is HTMLElement => panel !== null);
 
-        if (tabs.length !== 3 || panels.some((panel) => panel === null)) return;
+        if (tabs.length !== 3 || panels.length !== tabs.length) return;
 
         const selectedClasses = ["bg-ink", "text-paper"];
         const unselectedClasses = ["text-ink", "hover:bg-ink/5"];
 
-        const selectTab = (selectedIndex, moveFocus = false) => {
+        const selectTab = (selectedIndex: number, moveFocus = false) => {
             tabs.forEach((tab, index) => {
                 const selected = index === selectedIndex;
                 tab.setAttribute("aria-selected", String(selected));
@@ -305,8 +320,29 @@ const captionClass = "mt-2 text-sm leading-relaxed text-ink/70";
             if (moveFocus) tabs[selectedIndex].focus();
         };
 
+        const visitTab = (index: number, moveFocus = false) => {
+            selectTab(index, moveFocus);
+            history.replaceState(history.state, "", `#${panels[index].id}`);
+        };
+
+        const showLinkedSection = () => {
+            if (!location.hash) {
+                selectTab(0);
+                return;
+            }
+            const target = document.getElementById(location.hash.slice(1));
+            if (!target) return;
+            const index = panels.findIndex((panel) => panel.contains(target));
+            if (index < 0 || !panels[index].hidden) return;
+            selectTab(index);
+            target.scrollIntoView();
+        };
+
+        showLinkedSection();
+        window.addEventListener("hashchange", showLinkedSection);
+
         tabs.forEach((tab, index) => {
-            tab.addEventListener("click", () => selectTab(index));
+            tab.addEventListener("click", () => visitTab(index));
             tab.addEventListener("keydown", (event) => {
                 let nextIndex;
 
@@ -328,7 +364,7 @@ const captionClass = "mt-2 text-sm leading-relaxed text-ink/70";
                 }
 
                 event.preventDefault();
-                selectTab(nextIndex, true);
+                visitTab(nextIndex, true);
             });
         });
     });
