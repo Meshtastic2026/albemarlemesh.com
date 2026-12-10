@@ -1,0 +1,335 @@
+---
+import Base from "../layouts/Base.astro";
+import Prose from "../components/Prose.astro";
+
+const summaryClass = "cursor-pointer rounded-lg px-4 py-3 font-semibold text-ink marker:text-moss hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-moss";
+const screenshotClass = "mt-3 block h-auto w-full rounded-lg border border-line";
+const captionClass = "mt-2 text-sm leading-relaxed text-ink/70";
+---
+
+<Base
+    title="Radio setup | Albemarle Mesh"
+    description="Beginner, advanced, and expert Meshtastic setup guidance for Albemarle Mesh."
+>
+    <div class="mx-auto w-full max-w-[1600px] px-6 pt-10 pb-24 sm:pt-16 lg:px-12 lg:pt-24 2xl:px-16">
+        <div data-setup-tabs>
+            <div role="tablist" aria-label="Radio setup level" class="mb-8 grid w-full max-w-xl grid-cols-3 gap-1 rounded-lg border border-line bg-paper p-1">
+                <button id="tab-beginner" type="button" role="tab" aria-selected="true" aria-controls="panel-beginner" tabindex="0" class="rounded-md bg-ink px-3 py-3 text-sm font-semibold text-paper transition-colors focus-visible:outline-2 focus-visible:outline-moss sm:px-4">Beginner</button>
+                <button id="tab-advanced" type="button" role="tab" aria-selected="false" aria-controls="panel-advanced" tabindex="-1" class="rounded-md px-3 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-moss sm:px-4">Advanced</button>
+                <button id="tab-expert" type="button" role="tab" aria-selected="false" aria-controls="panel-expert" tabindex="-1" class="rounded-md px-3 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-moss sm:px-4">Expert</button>
+            </div>
+
+            <section id="panel-beginner" role="tabpanel" aria-labelledby="tab-beginner" tabindex="0">
+                <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,65ch)]">
+        <header class="self-start lg:sticky lg:top-28">
+            <h1 class="display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl 2xl:text-7xl">Radio <span class="text-signal">quick start</span></h1>
+            <p class="mt-4 max-w-sm text-lg leading-relaxed">Your phone connects to your Meshtastic radio over Bluetooth. The radio sends short messages to other nearby radios without cell service.</p>
+            <p class="mt-3 max-w-sm text-sm leading-relaxed text-ink/70">The screenshots below show the iPhone app. Android screenshots are coming soon.</p>
+            <nav aria-label="On this page" class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-moss lg:flex-col lg:items-start">
+                <a href="#radio-settings" class="underline underline-offset-4 hover:text-ink">First message</a>
+                <a href="#coverage-map" class="underline underline-offset-4 hover:text-ink">Coverage map</a>
+            </nav>
+        </header>
+
+        <Prose>
+            <h2 id="radio-settings" class="scroll-mt-24">Send your first message</h2>
+            <ol>
+                <li>
+                    <strong>Install the app and connect.</strong> Download Meshtastic for <a href="https://apps.apple.com/us/app/meshtastic/id1586432531">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=com.geeksville.mesh">Android</a>. If your radio has a removable antenna, attach it before you turn it on. Open the app, tap <strong>Connect</strong>, and choose your radio. If asked for a Bluetooth PIN, use the one on the radio’s screen or in its instructions.
+                    <p class="my-2">You’ll use these settings in the next steps:</p>
+                    <ul class="my-2 space-y-3">
+                        <li>
+                            <strong>iPhone</strong>
+                            <ul class="my-1 space-y-2">
+                                <li>
+                                    <strong>LoRa settings</strong> — Settings → Radio Configuration → LoRa.
+                                    <figure id="ios-lora-intro-screenshot" class="my-3">
+                                        <img class={screenshotClass} src="/images/radio-quick-start/ios-lora-options.png" alt="iPhone Meshtastic LoRa options showing the United States region, Use Preset enabled, and LongTurbo selected" width="644" height="226" loading="lazy" decoding="async" />
+                                        <figcaption class={captionClass}>You’ll choose these Long Turbo settings in the next step.</figcaption>
+                                    </figure>
+                                </li>
+                                <li>
+                                    <strong>Device role</strong> — Settings → Device Configuration → Device.
+                                    <figure id="ios-device-role-screenshot" class="my-3">
+                                        <img class={screenshotClass} src="/images/radio-quick-start/ios-device.png" alt="iPhone Meshtastic Device settings with Device Role set to Client" width="641" height="261" loading="lazy" decoding="async" />
+                                        <figcaption class={captionClass}>For this quick start, set Device Role to Client. Leave the other options as they are.</figcaption>
+                                    </figure>
+                                </li>
+                                <li>
+                                    <strong>Radio name (optional)</strong> — Settings → Device Configuration → User.
+                                    <figure id="ios-radio-name-screenshot" class="my-3">
+                                        <img class={screenshotClass} src="/images/radio-quick-start/ios-user.png" alt="iPhone Meshtastic User Config with fields for the radio’s long and short names" width="656" height="311" loading="lazy" decoding="async" />
+                                        <figcaption class={captionClass}>Set a Long Name and Short Name if you want neighbors to recognize your radio.</figcaption>
+                                    </figure>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Android</strong>
+                            <ul class="my-1 space-y-1">
+                                <li><strong>LoRa settings</strong> — Settings → LoRa.</li>
+                                <li><strong>Device role</strong> — Settings → Device.</li>
+                            </ul>
+                            <p class="my-1">Android menus and settings should roughly align with the iPhone version.</p>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Set the local mesh settings.</strong>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>iPhone</strong> — Open Settings → Radio Configuration → LoRa.</li>
+                        <li><strong>Android</strong> — Open Settings → LoRa.</li>
+                    </ul>
+                    <p class="my-2">Under Options, set:</p>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>Region</strong> — United States (US).</li>
+                        <li><strong>Use Preset</strong> — On.</li>
+                        <li><strong>Presets</strong> — Select Long Turbo from the dropdown.</li>
+                    </ul>
+                    <figure id="ios-lora-screenshot" class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-lora-options.png" alt="iPhone Meshtastic LoRa options showing the United States region, Use Preset enabled, and LongTurbo selected" width="644" height="226" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>Choose United States, turn on Use Preset, then select Long Turbo from Presets.</figcaption>
+                    </figure>
+                    <p class="my-2">In the same LoRa screen, scroll to <strong>Advanced</strong>:</p>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>Frequency Slot</strong> — 0 (automatic). With the LongTurbo primary channel below, slot 0 selects slot 14.</li>
+                        <li><strong>Frequency Override</strong> — Leave at its default (0).</li>
+                    </ul>
+                    <figure id="ios-lora-advanced-screenshot" class="my-3">
+                        <div class="mt-3 aspect-[3.1/1] overflow-hidden rounded-lg border border-line">
+                            <img class="block h-full w-full object-cover" style="object-position: center 82%;" src="/images/radio-quick-start/ios-lora-advanced.png" alt="iPhone Meshtastic Advanced settings cropped around Frequency Slot 0 and Frequency Override 0" width="647" height="668" loading="lazy" decoding="async" />
+                        </div>
+                        <figcaption class={captionClass}>This crop shows Frequency Slot 0 and Frequency Override 0. Leave the other Advanced settings unchanged for this quick start.</figcaption>
+                    </figure>
+                    <p class="my-2">Save or send the settings to your radio.</p>
+                </li>
+                <li>
+                    <strong>Set the primary channel.</strong>
+                    <ul class="my-2 space-y-3">
+                        <li>
+                            <strong>Primary channel</strong>
+                            <ul class="my-1 space-y-1">
+                                <li><strong>iPhone</strong> — Settings → Radio Configuration → Channels → Primary.</li>
+                                <li><strong>Android</strong> — Settings → Channels → Primary.</li>
+                            </ul>
+                            <p class="my-1">Set:</p>
+                            <ul class="my-1 space-y-1">
+                                <li><strong>Name</strong> — <code>LongTurbo</code>.</li>
+                                <li><strong>Key Size</strong> — Default.</li>
+                                <li><strong>Key</strong> — <code>AQ==</code>.</li>
+                            </ul>
+                            <figure class="my-3">
+                                <img class={screenshotClass} src="/images/radio-quick-start/ios-channel-list.png" alt="iPhone Meshtastic channel list showing LongTurbo as the primary channel on slot 14" width="646" height="190" loading="lazy" decoding="async" />
+                                <figcaption class={captionClass}>After saving, the channel list should show LongTurbo as Primary on slot 14.</figcaption>
+                            </figure>
+                            <figure class="my-3">
+                                <img class={screenshotClass} src="/images/radio-quick-start/ios-channel-details.png" alt="iPhone Meshtastic channel details showing LongTurbo, Key Size Default, key AQ==, and Channel Role Primary" width="453" height="243" loading="lazy" decoding="async" />
+                                <figcaption class={captionClass}>These channel details should match the settings above.</figcaption>
+                            </figure>
+                        </li>
+                    </ul>
+                    <p class="my-2">Save or send your settings to the radio.</p>
+                </li>
+                <li><strong>Send a hello.</strong> Open <strong>Messages</strong>, select the primary channel, and send “Hi from Charlottesville! Can anyone hear me?” If it’s quiet, ask a neighbor or the <a href="https://discord.gg/7etcWxwatE">Albemarle Mesh Discord</a> for a radio check.</li>
+            </ol>
+
+            <details class="rounded-lg border border-line bg-paper">
+                <summary class={summaryClass}>Joining a group that still uses Long Fast?</summary>
+                <p class="m-0 px-4 pb-4">Choose <strong>Long Fast</strong> under LoRa → Modem Preset. Keep the channel name <code>LongFast</code> and the default key <code>AQ==</code>. Frequency Slot <strong>0</strong> automatically selects slot <strong>20</strong>.</p>
+            </details>
+
+            <h2 id="coverage-map" class="scroll-mt-24">Help map local coverage</h2>
+            <p>To appear on MeshView or Malla, configure both the primary channel’s position sharing and the radio’s Position settings. The channel setting controls whether your location is shared and how precise it is. A public channel can make the location you share visible to others.</p>
+            <ul class="my-2 space-y-4">
+                <li>
+                    <strong>Channel position sharing</strong>
+                    <ul class="my-1 space-y-1">
+                        <li><strong>iPhone</strong> — Settings → Radio Configuration → Channels → Primary → Position.</li>
+                        <li><strong>Android</strong> — Settings → Channels → Primary → Position.</li>
+                    </ul>
+                    <p class="my-2">Turn on <strong>Positions Enabled</strong> and choose an approximate location precision you’re comfortable sharing.</p>
+                    <figure class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-channel-position.png" alt="iPhone Meshtastic channel position settings with Positions Enabled and Approximate Location set to about 0.9 miles" width="462" height="188" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>This example uses an approximate location of about 0.9 miles. Choose the amount of detail you’re comfortable sharing.</figcaption>
+                    </figure>
+                </li>
+                <li>
+                    <strong>Radio Position settings</strong>
+                    <ul class="my-1 space-y-1">
+                        <li><strong>iPhone</strong> — Settings → Device Configuration → Position.</li>
+                        <li><strong>Android</strong> — Settings → Position.</li>
+                    </ul>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>Position Packet</strong> — Keep Broadcast Interval at Three Hours and Smart Position on. The defaults are fine for a basic Client node.</li>
+                        <li><strong>Device GPS</strong> — Choose Enabled if your radio has a GPS module; choose Not Present if it does not.</li>
+                    </ul>
+                    <figure class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-position-packet.png" alt="iPhone Meshtastic Position Packet settings showing a three-hour broadcast interval and Smart Position enabled" width="644" height="289" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>These Position Packet defaults are a good starting point.</figcaption>
+                    </figure>
+                    <figure class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-position-gps.png" alt="iPhone Meshtastic Device GPS settings showing GPS enabled and a two-minute update interval" width="648" height="151" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>Use Enabled when the radio has GPS hardware; otherwise choose Not Present.</figcaption>
+                    </figure>
+                    <details class="rounded-lg border border-line bg-paper">
+                        <summary class={summaryClass}>Optional position details</summary>
+                        <div class="px-4 pb-4">
+                            <p>Position Flags add extra fields to location updates. Leave them at their defaults for this quick start.</p>
+                            <figure class="my-3">
+                                <img class={screenshotClass} src="/images/radio-quick-start/ios-position-flags.png" alt="iPhone Meshtastic Position Flags screen with optional altitude, satellite count, speed, heading, and accuracy fields" width="644" height="530" loading="lazy" decoding="async" />
+                                <figcaption class={captionClass}>These optional fields can be reviewed later; no changes are needed for a basic Client node.</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                </li>
+            </ul>
+            <p>After both position settings are configured, look for your radio on <a href="https://meshview.albemarlemesh.com/map">MeshView</a> or <a href="https://malla.albemarlemesh.com/map">Malla</a>.</p>
+
+            <details class="rounded-lg border border-line bg-paper">
+                <summary class={summaryClass}>Connect to MQTT through your phone (strongly encouraged)</summary>
+                <div class="space-y-3 px-4 pb-4">
+                    <p class="mt-0">When more people upload what their radios hear, we get a clearer picture of where the mesh reaches and where to expand it. Keep your phone online and connected to your radio.</p>
+                    <p>Open the MQTT settings:</p>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>iPhone</strong> — Settings → Module Configuration → MQTT.</li>
+                        <li><strong>Android</strong> — Settings → Module Configuration → MQTT. Android screenshots are coming soon; the menus should roughly align with iPhone.</li>
+                    </ul>
+                    <p>Turn on these options:</p>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>MQTT Enabled</strong></li>
+                        <li><strong>MQTT Client Proxy</strong></li>
+                        <li><strong>Connect to MQTT via Proxy</strong></li>
+                        <li><strong>Encryption Enabled</strong></li>
+                    </ul>
+                    <figure class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-mqtt-options.png" alt="iPhone Meshtastic MQTT settings with MQTT Enabled, MQTT Client Proxy, Connect to MQTT via Proxy, and Encryption Enabled turned on" width="647" height="277" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>Enable the four options shown when using your phone as the MQTT connection.</figcaption>
+                    </figure>
+                    <p>In the Server section, turn on <strong>TLS Enabled</strong> and use these connection details:</p>
+                    <table class="[&_th]:text-left [&_th]:align-top [&_code]:[overflow-wrap:anywhere]">
+                        <thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Address</th><td><code>mqtt.albemarlemesh.com</code></td></tr>
+                            <tr><th scope="row">Username</th><td><code>meshdev</code></td></tr>
+                            <tr><th scope="row">Password</th><td><code>large4cats</code></td></tr>
+                            <tr><th scope="row">Root topic</th><td><code>msh/US/VA</code></td></tr>
+                        </tbody>
+                    </table>
+                    <figure class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-mqtt-server.png" alt="iPhone Meshtastic MQTT Server settings with the password hidden and TLS Enabled turned on" width="651" height="306" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>Use the server address in the table above.</figcaption>
+                    </figure>
+                    <p>If you changed the radio region, check that Root Topic is still <code>msh/US/VA</code>. Some firmware versions reset it when the region changes.</p>
+                    <figure class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-mqtt-root-topic.png" alt="iPhone Meshtastic MQTT Root Topic set to msh/US/VA with a firmware notice about region changes" width="647" height="275" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>The Root Topic should be msh/US/VA for Albemarle Mesh.</figcaption>
+                    </figure>
+                    <p>Set the primary channel’s MQTT options:</p>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>iPhone</strong> — Settings → Radio Configuration → Channels → Primary → MQTT.</li>
+                        <li><strong>Android</strong> — Settings → Channels → Primary → MQTT.</li>
+                    </ul>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>MQTT Uplink Enabled</strong> — On.</li>
+                        <li><strong>MQTT Downlink Enabled</strong> — Off.</li>
+                    </ul>
+                    <figure class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-channel-mqtt.png" alt="iPhone Meshtastic channel MQTT settings with Uplink enabled and Downlink disabled" width="460" height="134" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>For this community setup, turn on Uplink and leave Downlink off.</figcaption>
+                    </figure>
+                    <p>Map Reporting is in the MQTT settings too:</p>
+                    <ul class="my-2 space-y-1">
+                        <li><strong>iPhone</strong> — Settings → Module Configuration → MQTT → Map Report.</li>
+                        <li><strong>Android</strong> — Settings → Module Configuration → MQTT → Map Report.</li>
+                    </ul>
+                    <p><strong>Map Reporting is a separate opt-in.</strong> It sends an unencrypted report with your radio’s name and device details, plus an approximate, generalized location—not your exact position. The radius slider controls how broadly the location is generalized. In a city, it can obscure your position to a general area of town; in rural areas, choosing a larger radius provides a little more anonymity. Enable Map Reporting and accept the consent only if you’re comfortable sharing those details publicly. Primary-channel MQTT Uplink can relay channel packets without enabling Map Reporting.</p>
+                    <figure class="my-3">
+                        <img class={screenshotClass} src="/images/radio-quick-start/ios-mqtt-map-report.png" alt="iPhone Meshtastic MQTT Map Report settings showing Map Reporting and explicit consent to share node details and approximate location unencrypted" width="648" height="534" loading="lazy" decoding="async" />
+                        <figcaption class={captionClass}>Map Reporting has its own explicit consent because the report is unencrypted. This example uses approximate location around 0.9 miles.</figcaption>
+                    </figure>
+                </div>
+            </details>
+        </Prose>
+                </div>
+            </section>
+
+            <section id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" tabindex="0" hidden>
+                <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,65ch)]">
+                    <header class="self-start">
+                        <h1 class="display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">Advanced setup</h1>
+                        <p class="mt-4 max-w-sm text-lg leading-relaxed">For people ready to choose a node role and tune how their radio works with the local mesh.</p>
+                    </header>
+                    <Prose>
+                        <h2>Coming soon</h2>
+                        <p>This section will explain the different Client roles and when to use them, along with deeper setup for repeaters, Client Base nodes, and firmware updates.</p>
+                    </Prose>
+                </div>
+            </section>
+
+            <section id="panel-expert" role="tabpanel" aria-labelledby="tab-expert" tabindex="0" hidden>
+                <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,65ch)]">
+                    <header class="self-start">
+                        <h1 class="display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">Expert setup</h1>
+                        <p class="mt-4 max-w-sm text-lg leading-relaxed">For experienced mesh operators managing radios and network services.</p>
+                    </header>
+                    <Prose>
+                        <h2>Coming soon</h2>
+                        <p>This section will cover remote management, admin channels, managing groups of radios, and advanced network operations.</p>
+                    </Prose>
+                </div>
+            </section>
+        </div>
+    </div>
+</Base>
+
+<script>
+    document.querySelectorAll("[data-setup-tabs]").forEach((tabSet) => {
+        const tabs = Array.from(tabSet.querySelectorAll('[role="tab"]'));
+        const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+
+        if (tabs.length !== 3 || panels.some((panel) => panel === null)) return;
+
+        const selectedClasses = ["bg-ink", "text-paper"];
+        const unselectedClasses = ["text-ink", "hover:bg-ink/5"];
+
+        const selectTab = (selectedIndex, moveFocus = false) => {
+            tabs.forEach((tab, index) => {
+                const selected = index === selectedIndex;
+                tab.setAttribute("aria-selected", String(selected));
+                tab.tabIndex = selected ? 0 : -1;
+                selectedClasses.forEach((name) => tab.classList.toggle(name, selected));
+                unselectedClasses.forEach((name) => tab.classList.toggle(name, !selected));
+                panels[index].hidden = !selected;
+            });
+
+            if (moveFocus) tabs[selectedIndex].focus();
+        };
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener("click", () => selectTab(index));
+            tab.addEventListener("keydown", (event) => {
+                let nextIndex;
+
+                switch (event.key) {
+                    case "ArrowRight":
+                        nextIndex = (index + 1) % tabs.length;
+                        break;
+                    case "ArrowLeft":
+                        nextIndex = (index + tabs.length - 1) % tabs.length;
+                        break;
+                    case "Home":
+                        nextIndex = 0;
+                        break;
+                    case "End":
+                        nextIndex = tabs.length - 1;
+                        break;
+                    default:
+                        return;
+                }
+
+                event.preventDefault();
+                selectTab(nextIndex, true);
+            });
+        });
+    });
+</script>
