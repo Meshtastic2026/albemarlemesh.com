@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Prose from "../components/Prose.astro";
+---
+
+<Base
+    title="Get started | Albemarle Mesh"
+    description="Choose a Meshtastic radio, connect it to the app, and set it up for the Albemarle Mesh community."
+>
+    <div class="mx-auto grid w-full max-w-[1600px] gap-y-10 px-6 pb-24 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:gap-x-16 lg:px-12 lg:pt-24 2xl:px-16">
+        <header class="self-start lg:sticky lg:top-28">
+            <h1 class="display max-w-md text-5xl leading-[1.05] sm:text-6xl 2xl:text-7xl">Get started with <span class="text-signal">the mesh</span></h1>
+            <p class="mt-5 max-w-md text-lg leading-relaxed text-ink/85">Start with one or more Meshtastic radios. Most people pair a radio with a phone, then use the app to configure it for the local mesh.</p>
+            <nav aria-label="Get started sections" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-moss lg:flex-col lg:items-start">
+                <a href="#radios" class="underline underline-offset-4 hover:text-ink">Choose radios</a>
+                <a href="#app" class="underline underline-offset-4 hover:text-ink">Configure the app</a>
+                <a href="#first-message" class="underline underline-offset-4 hover:text-ink">Send a message</a>
+            </nav>
+            <aside class="mt-8 max-w-sm border-l-2 border-signal pl-4">
+                <h2 class="label text-moss">How many radios?</h2>
+                <p class="mt-2 text-sm leading-relaxed">One radio lets you hear nearby mesh traffic. To exchange messages, another radio needs to be reachable directly or through other nodes. Two radios are handy for testing a connection.</p>
+            </aside>
+        </header>
+
+        <Prose>
+            <section aria-labelledby="radios">
+                <h2 id="radios" class="mt-0 scroll-mt-24">1. Choose one or more radios</h2>
+                <p>A phone by itself cannot join the LoRa mesh; it connects to a Meshtastic radio over Bluetooth. Most people use the phone app, though some standalone radios have their own screen and controls. Radios send and receive messages over LoRa, and nearby nodes can relay them onward. You can start with one radio if there are other nodes in range. For two people to communicate, each needs access to a radio, either directly or through the mesh.</p>
+                <p>For Albemarle County, look for a US 915 MHz model. Choose a portable handheld, a vehicle or rooftop node, or a fixed node based on where you’ll use and power it. <a href="/hardware/">Browse the hardware guide and quick picks</a>. Meshtastic also maintains a <a href="https://meshtastic.org/docs/hardware/devices/">supported hardware directory</a>; check the exact model before buying or flashing.</p>
+            </section>
+
+            <section aria-labelledby="app" class="mt-10 border-t border-line pt-8">
+                <h2 id="app" class="mt-0 scroll-mt-24">2. Install the app and configure your radio</h2>
+                <ol>
+                    <li>Install the official Meshtastic app for <a href="https://apps.apple.com/us/app/meshtastic/id1586432531">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=com.geeksville.mesh">Android</a>.</li>
+                    <li>Power on your radio and attach its antenna first if it has a removable one. For a typical handheld, open the app, connect over Bluetooth, and choose your radio.</li>
+                    <li>Set the region and local mesh settings in the app. Follow the <a href="/radio-setup/">Albemarle Mesh Radio Quick Start</a> for the current channel settings, screenshots, and first-message steps.</li>
+                </ol>
+                <p>If the radio needs firmware, use the official <a href="https://flasher.meshtastic.org/">Web Flasher</a> and select the exact device variant.</p>
+            </section>
+
+            <section aria-labelledby="first-message" class="mt-10 border-t border-line pt-8">
+                <h2 id="first-message" class="mt-0 scroll-mt-24">3. Send a first message</h2>
+                <p>Once the app connects and the local settings match, send a short test message. A phone talks to its paired radio; another Meshtastic node must be in range, directly or through relays, for the message to travel across the mesh.</p>
+                <p>For local coverage and setup questions, <a href="https://discord.gg/7etcWxwatE">join the Albemarle Mesh Discord</a>.</p>
+            </section>
+        </Prose>
+    </div>
+</Base>

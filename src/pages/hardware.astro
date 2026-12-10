@@ -1,0 +1,116 @@
+---
+import Base from "../layouts/Base.astro";
+import Prose from "../components/Prose.astro";
+---
+
+<Base
+    title="Hardware guide | Albemarle Mesh"
+    description="Choose a Meshtastic node for your pocket, vehicle, or roof. Compare ESP32 and nRF52 radios, antennas, and options for solar or wired power in Albemarle County."
+>
+    <div class="mx-auto grid w-full max-w-[1600px] gap-y-10 px-6 pb-24 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] lg:gap-x-16 lg:px-12 lg:pt-24 2xl:px-16">
+        <header class="self-start lg:sticky lg:top-28">
+            <h1 class="display max-w-md text-5xl leading-[1.05] sm:text-6xl 2xl:text-7xl">Choose a <span class="text-signal">mesh node</span></h1>
+            <p class="mt-5 max-w-md text-lg leading-relaxed text-ink/85">For a pocket node, decide how often you want to recharge. An nRF52 suits longer battery life. Some ESP32 models offer higher transmit power and Wi-Fi, with more frequent charging. For a car or rooftop, choose the antenna position first, then plan the power.</p>
+            <nav aria-label="Hardware guide sections" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-moss lg:flex-col lg:items-start">
+                <a href="#quick-picks" class="underline underline-offset-4 hover:text-ink">Quick picks</a>
+                <a href="#portable" class="underline underline-offset-4 hover:text-ink">Portable</a>
+                <a href="#vehicle" class="underline underline-offset-4 hover:text-ink">Vehicle</a>
+                <a href="#stationary" class="underline underline-offset-4 hover:text-ink">Home or roof</a>
+                <a href="#linux" class="underline underline-offset-4 hover:text-ink">Linux (advanced)</a>
+            </nav>
+            <aside class="mt-8 max-w-sm border-l-2 border-signal pl-4">
+                <h2 class="label text-moss">Buying for Albemarle County</h2>
+                <p class="mt-2 text-sm leading-relaxed">Look for Meshtastic support and the <strong>US 915 MHz</strong> band (902–928 MHz). For a radio with a removable antenna, match the antenna’s band and connector, and attach it before powering on.</p>
+            </aside>
+        </header>
+
+        <Prose>
+            <p>Many of the nodes below are well-reviewed examples. There are plenty of other turn-key devices, too, and we’ll add more over time. You’re welcome to buy a kit or assemble your own node and customize it to your needs. Many builders 3D-print custom cases. Make sure your equipment and operation follow applicable <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15">FCC rules</a>.</p>
+            <p>For a broader and current list, see Meshtastic’s <a href="https://meshtastic.org/docs/hardware/devices/">supported hardware directory</a>. Before flashing, check the exact board variant in the official <a href="https://flasher.meshtastic.org/">Web Flasher</a> and select its matching firmware target.</p>
+
+            <section aria-labelledby="quick-picks" class="mt-10 border-t border-line pt-8">
+                <h2 id="quick-picks" class="mt-0 scroll-mt-24">Quick picks</h2>
+                <ul class="my-4 space-y-3">
+                    <li><strong>Portable with longer battery life:</strong> start with an nRF52 device such as the T1000-E, RAK WisMesh Pocket V2, or Wio Tracker L1. <a href="#portable">Compare portable nodes</a>.</li>
+                    <li><strong>Type on the radio:</strong> the LILYGO T-Deck has a screen and keyboard; its ESP32 platform needs more frequent charging than a simple nRF tracker. <a href="#portable">See handheld options</a>.</li>
+                    <li><strong>Car or vehicle roof:</strong> place the node inside and mount a 915 MHz antenna outside; choose USB, hardwired, or a solar roof unit to power it. <a href="#vehicle">Plan a vehicle node</a>.</li>
+                    <li><strong>Home or roof without a power run:</strong> the SenseCAP Solar Node P1-Pro is a ready-made solar option. For a wired or custom node, look at RAK WisBlock or Base Uno. <a href="#stationary">See fixed-node options</a>.</li>
+                    <li><strong>Linux computer:</strong> MeshToad can connect a LoRa radio to a Linux host running <code>meshtasticd</code>. This is for advanced users. <a href="#linux">Read the Linux section</a>.</li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="portable">
+                <h2 id="portable" class="mt-0 scroll-mt-24">Portable nodes</h2>
+                <p>Nordic nRF52 devices generally use less power, making them a good fit if you want longer battery life between charges. ESP32 devices typically use more power, but include Wi-Fi and some models offer higher transmit power. Both can pair with a phone over Bluetooth and talk to each other over LoRa when their mesh settings match.</p>
+
+                <div class="grid items-start gap-x-6 sm:grid-cols-[minmax(0,1fr)_9rem]">
+                    <div>
+                        <h3 class="mt-0">nRF52840 for longer outings</h3>
+                        <p>The <strong>SenseCAP Card Tracker T1000-E</strong> uses the nRF52840 and packs its battery, GPS, and antenna inside a card-sized case. Read and send messages on your phone over Bluetooth. Pack its magnetic USB cable if you’ll need to recharge.</p>
+                        <p class="mb-0"><a href="https://wiki.seeedstudio.com/t1000_e_intro/">T1000-E specifications and purchase link</a></p>
+                    </div>
+                    <figure class="mb-0 mt-4 flex max-w-sm items-center gap-3 sm:mt-0 sm:block">
+                        <img src="/images/hardware/t1000-e.jpg" width="500" height="657" alt="A SenseCAP T1000-E held between two fingers, showing its size and enclosed antenna design" class="m-0 h-auto w-24 rounded-lg sm:w-full" decoding="async" />
+                        <figcaption class="m-0 text-xs leading-relaxed sm:mt-2">
+                            T1000-E in hand. <a href="https://commons.wikimedia.org/wiki/File:SenseCAP_Card_Tracker_T1000-E_for_Meshtastic.jpg">Photo by XoMEoX</a>, resized, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <h3>Other nRF52 options for portable use</h3>
+                <p>The <strong>RAK WisMesh Pocket V2</strong> is a ready-to-use nRF52840 handheld with a 3,200 mAh battery, onboard GNSS, a small OLED, and an SMA antenna connector. It’s a good fit if you want an assembled, rechargeable node with an external antenna; choose the US 915 MHz version for this region. <a href="https://meshtastic.org/docs/hardware/devices/rak-wireless/wismesh/pocket/">WisMesh Pocket details and US purchase links</a>.</p>
+                <p>The <strong>Heltec Mesh Node T114</strong> is a low-power nRF52840/SX1262 board with battery and solar-panel connectors. Its display and GPS are optional, so check which configuration is included and whether you still need a battery, antenna, and case. It can suit a custom portable build or a small solar-powered node. <a href="https://meshtastic.org/docs/hardware/devices/heltec-automation/mesh-node/">T114 specifications and purchase links</a>.</p>
+                <p>The <strong>Seeed Wio Tracker L1</strong> family pairs an nRF52840 with LoRa and GPS, with several screen and enclosure options. The L1 Pro is the ready-to-carry version, with a case and built-in 2,000 mAh battery; other L1 variants offer more flexibility for a custom battery or solar setup. <a href="https://wiki.seeedstudio.com/wio_tracker_l1_node/">Compare Wio Tracker L1 versions</a>.</p>
+
+                <h3>ESP32 for Wi-Fi or higher transmit power</h3>
+                <p>The <strong>Heltec WiFi LoRa 32 V4</strong> is an ESP32-S3 board with a small display and USB-C power. Meshtastic lists a high-power LoRa radio option rated at 28±1 dBm. Higher transmit power draws more energy, so expect to recharge more often. Transmit power depends on the specific radio and board, not just the ESP32 processor. This board also provides Wi-Fi for MQTT coverage reports. Include a case, a compatible battery, and a 915 MHz antenna when comparing the board price with a finished handheld.</p>
+                <p><a href="https://meshtastic.org/docs/hardware/devices/heltec-automation/lora32/">Heltec LoRa 32 specifications, including high-power options</a></p>
+                <p>The <strong>LILYGO T-Deck</strong> is for people who want to type and read messages directly on the radio: it has a 2.8-inch touchscreen, physical keyboard, trackball, speaker, and microphone. It uses an ESP32-S3 and color display, so plan for more frequent charging than with a simple nRF tracker. The T-Deck Plus adds GPS and a 2,000 mAh battery; standard T-Deck listings may be board-only, so check what comes in the kit. <a href="https://meshtastic.org/docs/hardware/devices/lilygo/tdeck/">T-Deck and T-Deck Plus specifications</a>.</p>
+                <p class="text-base text-ink/75">When comparing handhelds, check battery capacity and how often you’ll use GPS or the display. Those affect runtime even on two radios with the same processor.</p>
+            </section>
+
+            <section aria-labelledby="vehicle" class="mt-12 border-t border-line pt-8">
+                <h2 id="vehicle" class="mt-0 scroll-mt-24">Vehicle nodes</h2>
+                <h3>Running from the car</h3>
+                <p>A cased Heltec V4 can run from USB power alone. Keep the radio in the cabin and fit a 915 MHz vehicle antenna on the roof, clear of the metal body. Choose a mount that fits your roof and a cable or adapter that fits the radio.</p>
+                <p>Use a 5 V USB adapter in the accessory socket. For a hardwired installation in a 12 V vehicle, choose a fused automotive converter that supplies 5 V at the USB port. An ignition-switched supply powers the node while you drive. For operation while parked, choose an always-on supply with a low-voltage cutoff to protect the starter battery.</p>
+
+                <h3>Solar on the vehicle roof</h3>
+                <p>The <strong>SpecFive Voyager-M</strong> combines a radio, battery, and solar panel in a magnetic mount for a steel roof. It can stay on while the car is off. Consider where you usually park. A garage or a shaded driveway gives the panel little opportunity to recharge.</p>
+                <p><a href="https://specfive.com/products/specfive-voyager">Voyager specifications and roof mount options</a></p>
+            </section>
+
+            <section aria-labelledby="stationary" class="mt-12 border-t border-line pt-8">
+                <h2 id="stationary" class="mt-0 scroll-mt-24">Home, roof, or mast</h2>
+                <p>Try a USB-powered node at an upstairs window first. Check whether another local node can hear you. If terrain or buildings block the path, test a higher antenna position before committing to a permanent mount.</p>
+
+                <h3>Hardwired power</h3>
+                <p>The <strong>RAK WisBlock Starter Kit</strong> with the RAK4631 radio and RAK19007 base is a low-power choice for a fixed installation. Add a weatherproof enclosure with sealed cable entries for outdoor use. Keep the radio close to the antenna so less signal is lost in the coaxial cable.</p>
+                <p>With an outlet nearby, use a regulated 5 V USB supply. For a longer run, a Power over Ethernet (PoE) switch or injector can feed outdoor-rated Ethernet cable to a compatible 5 V USB-C splitter at the radio. A backup power supply at the injector can keep the node running during an outage.</p>
+                <p><a href="https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit">RAK WisBlock kit and board options</a></p>
+
+                <figure>
+                    <img src="/images/hardware/solar-node-assembly.jpg" width="960" height="640" alt="A mast antenna with a short coaxial cable entering a sealed radio box and a separate lead for a solar panel" class="mb-0 aspect-[3/1] w-full rounded-lg border border-line object-cover" loading="lazy" decoding="async" />
+                    <figcaption class="mt-2 text-sm leading-relaxed">
+                        On this DIY node, the radio sits beside the antenna. The thin lead on the right connects to a solar panel. <a href="https://commons.wikimedia.org/wiki/File:2025-10_Meshtastic_Node_temporaerhaus_P1090099.jpg">Photo by -stk</a>, cropped for display, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                    </figcaption>
+                </figure>
+
+                <h3>Solar power</h3>
+                <p>For a roof or mast without a power run, the <strong>SenseCAP Solar Node P1-Pro</strong> comes with a panel, outdoor enclosure, rechargeable cells, and GPS. The base P1 requires separate cells for overnight use. Pick a spot where the panel gets winter sun and the antenna has a clear path toward other nodes.</p>
+                <p>For a DIY solar build, measure a full day’s energy use with your usual radio settings. Choose a battery that covers several cloudy days and a panel that can recharge it while running the node. Check the battery’s charging temperature limits and choose a controller that enforces them. For example, Seeed specifies 32–122 °F (0–50 °C) for charging the P1-Pro cells.</p>
+                <p><a href="https://wiki.seeedstudio.com/meshtastic_solar_node/">Compare the P1 and P1-Pro kits at Seeed Studio</a></p>
+                <p>For a more customizable build, the <strong>Muzi Works Base Uno</strong> is a compact nRF52840/SX1262 board with USB-C, support for Li-ion or LiFePO₄ batteries, and solar input. It’s a board for a DIY node rather than a finished handheld, so plan an enclosure and check which power parts and accessories are included. <a href="https://muzi.works/products/base-uno">Base Uno specifications</a>.</p>
+            </section>
+
+            <section aria-labelledby="linux" class="mt-12 border-t border-line pt-8">
+                <h2 id="linux" class="mt-0 scroll-mt-24">Linux computer nodes for advanced users</h2>
+                <p>A Linux computer can run <code>meshtasticd</code>, which turns the computer itself into a Meshtastic node. It can connect to a radio through USB or a radio hat such as the RAK6421. This setup suits a Raspberry Pi, mini PC, or home server that is already running and can stay on to relay messages.</p>
+                <p>The <strong>Muzi Works NULLHOP MeshToad V3</strong> is a USB LoRa radio made for use with <code>meshtasticd</code>, not a standalone handheld. It supports up to 1 W (30 dBm) transmit power. At high output, it may draw up to 900 mA during transmission, so plan supplemental power or reduce transmit power. The antenna is separate; confirm you have a compatible 915 MHz antenna and connector. The maker describes it as an RF development board for qualified developers and licensed operators. <a href="https://muzi.works/products/nullhop-meshtoad-v3">MeshToad V3 specifications and options</a>.</p>
+                <p>Plan to install and configure the Linux software and account for the computer’s continuous power use. <a href="https://meshtastic.org/docs/meshtasticd/">MeshtasticD setup and use cases</a> · <a href="https://meshtastic.org/docs/meshtasticd/hardware/">Linux host and radio hardware</a> · <a href="https://mtnme.sh/devices/MeshToad/">MeshToad power notes</a>.</p>
+            </section>
+
+            <p class="mt-10 border-t border-line pt-6">New to the network? Start with <a href="/get-started/">Get Started</a>. Once you have a radio, use the local channel settings and send a first message with the <a href="/radio-setup/">Albemarle Mesh Radio Quick Start</a>.</p>
+        </Prose>
+    </div>
+</Base>
